@@ -1,32 +1,53 @@
 # ALEAPP – Android Forensics
 
 **Project:** CSIS 4440 Group 5 — Lost Data Recovery and Suspicious Application Behavior Analysis  
-**Group:** F26_4440_G5
+**Group:** F26_4440_G5  
 **Student:** Yu Jin Chen  
-**Tool:** ALEAPP 2026.4.5
-**Selected applications:** Telegram and WhatsApp
+**Tool:** ALEAPP 2026.4.5  
+**Applications:** WhatsApp, Messenger, and Instagram (Blind Test)
 
 ## Project Goal
-My goal is to use ALEAPP to examine what data may remain on an Android device after messages or images are deleted from Telegram and WhatsApp.
 
-## Current Progress
-- Phase 1: 
-- ALEAPP installation and initial module verification completed.
-- Set up an Android 13 emulator using Android Studio.
-- Successfully connected to the emulator using ADB and confirmed root access.
-- Installed Telegram and WhatsApp APK files on the emulator.
-- Both applications are ready for the next testing stage.
+My goal was to use ALEAPP to analyze Android application data and find out what information may remain after messages or images are deleted. I also wanted to understand the capabilities and limitations of ALEAPP when analyzing different applications.
 
-- See [Phase 1 Setup and Testing](Phase1_Setup_and_Testing.md) for the installation details, screenshots, and testing results.
+## Project Progress
 
+### Phase 1 – Setup and Initial Testing
+- Installed ALEAPP 2026.4.5 and set up an Android 13 emulator.
+- Connected to the emulator using ADB and confirmed root access.
+- Installed WhatsApp and Telegram for initial testing.
+- Encountered Telegram account verification issues and later replaced it with Messenger.
 
-## Next Steps
-- Create test messages and images in Telegram and WhatsApp.
-- Collect application data before and after deletion.
-- Analyze the extracted data using ALEAPP.
-- Compare the results from both applications.
+### Phase 2 – WhatsApp Analysis
+- Created four test items, including text messages and an image.
+- Collected databases and media files before and after deletion using ADB.
+- Used ALEAPP to compare the results.
+- Found that the deleted messages were no longer displayed in the report, but the original image file remained in the media folder.
+- The deleted text message could not be recovered during this test.
+
+### Phase 3 – Messenger Analysis
+- Extracted Messenger application data using ADB.
+- Analyzed the files using ALEAPP and DB Browser for SQLite.
+- ALEAPP identified some account information but could not display chat messages.
+- The inspected message tables contained no records.
+
+### Phase 4 – Instagram Blind Test
+- Received Instagram database files from my teammate without knowing their contents.
+- Used ALEAPP to analyze the data independently.
+- Found four text messages, one media record, one action log, and one conversation thread.
+- Compared the findings with my teammate's original data and confirmed the results.
+
+## Results and Limitations
+
+ALEAPP successfully analyzed WhatsApp and Instagram data, but the Messenger test showed limitations in accessing or interpreting chat records. The WhatsApp test also showed that deleting a chat message does not necessarily remove its related media file.
+
+These tests helped me understand that forensic results depend on the application, the available data, and the tool's ability to analyze it.
+
+## Documentation
+
+Detailed testing steps, screenshots, and results are available in the [ALEAPP project folder](https://github.com/EdwinChen33/F26_4440_003_G5/tree/main/ALEAPP), including the Phase 1–4 reports.
 
 ## References
-- ALEAPP: https://github.com/abrignoni/ALEAPP
-- ALEAPP releases: https://github.com/abrignoni/ALEAPP/releases
 
+- [ALEAPP GitHub Repository](https://github.com/abrignoni/ALEAPP)
+- [ALEAPP Releases](https://github.com/abrignoni/ALEAPP/releases)
